@@ -1,0 +1,11 @@
+flask>=3.0
+flask-sqlalchemy>=3.1
+gunicorn>=22
+psycopg2-binary>=2.9
+requests>=2.31
+pandas>=2.2
+numpy>=2.0
+# Must match the version your notebook used to save the .pkl file (your notebook used 1.9.0)
+scikit-learn==1.9.0
+joblib>=1.4
+python-dotenv>=1.0

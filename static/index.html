@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>StudentMind - Student Mental Health Check</title>
+<meta name="description" content="Check your student wellbeing score from your social-media, sleep and study habits and get a personal plan.">
+<meta name="theme-color" content="#5b4bdb">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%235b4bdb'/%3E%3Cpath d='M20 34c0-8 5-14 12-14s12 6 12 14-6 12-12 12-12-4-12-12z' fill='none' stroke='%23fff' stroke-width='4'/%3E%3Ccircle cx='32' cy='34' r='4' fill='%2314b8a6'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script>try{var th=localStorage.getItem('mc_theme');if(th)document.documentElement.dataset.theme=th;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark'}catch(e){}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-brain" viewBox="0 0 24 24"><path d="M9 4a3 3 0 0 0-3 3 3 3 0 0 0-2 5 3 3 0 0 0 2 5 3 3 0 0 0 5 1V5a2 2 0 0 0-2-1z"/><path d="M15 4a3 3 0 0 1 3 3 3 3 0 0 1 2 5 3 3 0 0 1-2 5 3 3 0 0 1-5 1V5a2 2 0 0 1 2-1z"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></symbol>
+  <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="3"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="3"/><path d="M11 18h2"/></symbol>
+  <symbol id="i-moon2" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></symbol>
+  <symbol id="i-run" viewBox="0 0 24 24"><circle cx="14" cy="4" r="2"/><path d="m9 21 3-6-3-2 2-5 4 2 3 3M7 12l2-3"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.7A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 20a7 7 0 0 1 14 0M17 5a3.5 3.5 0 0 1 0 7M22 20a6 6 0 0 0-4-5.6"/></symbol>
+  <symbol id="i-phone2" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v12m0 0-5-5m5 5 5-5M4 20h16"/></symbol>
+</svg>
+
+<header class="nav">
+  <div class="nav-in">
+    <a class="brand" href="#/home"><span class="logo"><svg class="i"><use href="#i-brain"/></svg></span><span class="name">StudentMind</span></a>
+    <nav class="links" id="links">
+      <a href="#/home" data-route="home" data-i18n="nav_home"></a>
+      <a href="#/check" data-route="check" data-i18n="nav_check"></a>
+      <a href="#/history" data-route="history" data-i18n="nav_history"></a>
+      <a href="#/about" data-route="about" data-i18n="nav_about"></a>
+      <a href="#/admin" data-route="admin" id="adminLink" class="hidden" data-i18n="nav_admin"></a>
+      <a href="#" id="logoutLink" class="mob-only hidden" data-i18n="nav_logout"></a>
+    </nav>
+    <div class="nav-right">
+      <select id="langSel" aria-label="Language">
+        <option value="en">English</option><option value="hi">हिन्दी</option><option value="mr">मराठी</option>
+      </select>
+      <button class="icon-btn" id="themeBtn" aria-label="Theme" type="button"><svg class="i"><use href="#i-moon"/></svg></button>
+      <a id="loginBtn" class="btn btn-sm" href="#/login" data-i18n="nav_login"></a>
+      <div id="userChip" class="user-chip hidden">
+        <span class="avatar" id="userAvatar">U</span><span id="userName"></span>
+        <button id="logoutBtn" class="btn btn-sm btn-ghost" type="button" data-i18n="nav_logout"></button>
+      </div>
+      <button class="icon-btn burger" id="burger" aria-label="Menu" type="button"><svg class="i"><use href="#i-menu"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- HOME -->
+<section class="page" id="page-home">
+  <div class="hero">
+    <span class="pill"><svg class="i" style="width:16px;height:16px"><use href="#i-sparkle"/></svg><span data-i18n="hero_badge"></span></span>
+    <h1 data-i18n="hero_title" style="margin-top:16px"></h1>
+    <p class="lead" data-i18n="hero_sub"></p>
+    <div class="cta">
+      <a class="btn btn-white" href="#/check" data-i18n="hero_cta"></a>
+      <a class="btn btn-line" href="#how" id="howLink" data-i18n="hero_cta2"></a>
+    </div>
+    <p class="disc" data-i18n="home_disc"></p>
+  </div>
+  <div class="stats">
+    <div class="stat"><b id="stN">5,000</b><span data-i18n="stat_students"></span></div>
+    <div class="stat"><b>12</b><span data-i18n="stat_inputs"></span></div>
+    <div class="stat"><b id="stR2">0.88</b><span data-i18n="stat_r2"></span></div>
+    <div class="stat"><b>3</b><span data-i18n="stat_lang"></span></div>
+  </div>
+
+  <div class="sec-title"><h2 data-i18n="feat_title"></h2></div>
+  <div class="grid g3">
+    <div class="card feat"><div class="ic"><svg class="i"><use href="#i-bolt"/></svg></div><h3 data-i18n="f1_t"></h3><p data-i18n="f1_d"></p></div>
+    <div class="card feat"><div class="ic"><svg class="i"><use href="#i-chart"/></svg></div><h3 data-i18n="f2_t"></h3><p data-i18n="f2_d"></p></div>
+    <div class="card feat"><div class="ic"><svg class="i"><use href="#i-sparkle"/></svg></div><h3 data-i18n="f3_t"></h3><p data-i18n="f3_d"></p></div>
+    <div class="card feat"><div class="ic"><svg class="i"><use href="#i-down"/></svg></div><h3 data-i18n="f4_t"></h3><p data-i18n="f4_d"></p></div>
+    <div class="card feat"><div class="ic"><svg class="i"><use href="#i-chat"/></svg></div><h3 data-i18n="f5_t"></h3><p data-i18n="f5_d"></p></div>
+    <div class="card feat"><div class="ic"><svg class="i"><use href="#i-lock"/></svg></div><h3 data-i18n="f6_t"></h3><p data-i18n="f6_d"></p></div>
+  </div>
+
+  <div class="sec-title" id="how"><h2 data-i18n="how_title"></h2></div>
+  <div class="grid g3 steps">
+    <div class="step"><h3 data-i18n="how1_t"></h3><p class="muted" data-i18n="how1_d"></p></div>
+    <div class="step"><h3 data-i18n="how2_t"></h3><p class="muted" data-i18n="how2_d"></p></div>
+    <div class="step"><h3 data-i18n="how3_t"></h3><p class="muted" data-i18n="how3_d"></p></div>
+  </div>
+  <div class="help-band"><svg class="i"><use href="#i-heart"/></svg><div><b data-i18n="help_title"></b><br><span data-i18n="help_text"></span></div></div>
+</section>
+
+<!-- LOGIN / SIGN UP / FORGOT / RESET -->
+<section class="page" id="page-login">
+  <div class="card auth">
+    <h2 id="authTitle"></h2>
+    <p class="muted" id="authSub"></p>
+    <form id="authForm" novalidate>
+      <div class="field" id="nameField"><label for="a_name" data-i18n="l_name"></label><input type="text" id="a_name" autocomplete="name" maxlength="60"></div>
+      <div class="field" id="emailField"><label for="a_email" data-i18n="l_email"></label><input type="email" id="a_email" autocomplete="email" maxlength="160"></div>
+      <div class="field" id="passField"><label for="a_pass" id="passLabel" data-i18n="l_pass"></label><input type="password" id="a_pass" autocomplete="current-password" maxlength="100"></div>
+      <div class="row-link" id="forgotRow"><a href="#" id="forgotLink" data-i18n="forgot"></a></div>
+      <label class="chk" id="agreeRow"><input type="checkbox" id="a_agree"><span><span data-i18n="agree"></span> <a href="#/terms" data-i18n="terms"></a> &amp; <a href="#/privacy" data-i18n="privacy"></a></span></label>
+      <div class="err" id="authErr" role="alert"></div>
+      <button class="btn" style="width:100%" id="authSubmit" type="submit"></button>
+    </form>
+    <div class="switch"><span id="authSwitchText"></span> <a href="#" id="authSwitch"></a></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="page" id="page-about">
+  <div class="prose">
+    <h1 data-i18n="abt_title"></h1>
+    <p data-i18n="abt_p1"></p>
+    <h2 data-i18n="abt_h2"></h2>
+    <p data-i18n="abt_p2"></p>
+    <h2 data-i18n="abt_h3"></h2>
+    <p data-i18n="abt_p3"></p>
+    <h2 data-i18n="abt_h4"></h2>
+    <p data-i18n="abt_p4"></p>
+    <div class="notice" data-i18n="home_disc"></div>
+  </div>
+</section>
+
+<!-- CHECK -->
+<section class="page" id="page-check">
+  <div class="sec-title" style="margin-top:6px"><h1 data-i18n="check_title"></h1><p data-i18n="check_sub"></p></div>
+  <form class="card" id="checkForm" novalidate>
+    <div id="formBody"></div>
+    <div class="err" id="checkErr" role="alert"></div>
+    <div class="actions">
+      <button class="btn" id="btnAnalyze" type="submit" data-i18n="btn_analyze"></button>
+      <button class="btn btn-ghost" id="btnSample" type="button" data-i18n="btn_sample"></button>
+      <button class="btn btn-ghost" id="btnReset" type="button" data-i18n="btn_reset"></button>
+    </div>
+  </form>
+</section>
+
+<!-- RESULT -->
+<section class="page" id="page-result">
+  <div id="resultRoot" class="stack"></div>
+</section>
+
+<!-- HISTORY -->
+<section class="page" id="page-history">
+  <div class="stack">
+    <h1 data-i18n="hist_title"></h1>
+    <div class="card hidden" id="histChartCard"><h3 data-i18n="hist_trend"></h3><div id="histChart"></div></div>
+    <div class="card">
+      <div class="tbl-wrap"><table><thead><tr><th data-i18n="th_date"></th><th data-i18n="th_score"></th><th data-i18n="th_level"></th><th></th></tr></thead><tbody id="histBody"></tbody></table></div>
+      <p class="muted hidden" id="histEmpty"></p>
+    </div>
+    <div class="card" id="pwBox">
+      <h3 data-i18n="acc_title"></h3>
+      <form id="pwForm" class="grid g2" novalidate>
+        <div><label for="pw_cur" data-i18n="pw_cur"></label><input type="password" id="pw_cur" autocomplete="current-password"></div>
+        <div><label for="pw_new" data-i18n="pw_new"></label><input type="password" id="pw_new" autocomplete="new-password"></div>
+        <div><div class="err" id="pwErr"></div><button class="btn btn-sm" type="submit" data-i18n="pw_btn"></button></div>
+      </form>
+      <hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
+      <button class="btn btn-sm btn-danger" id="btnDelAccount" type="button" data-i18n="del_account"></button>
+    </div>
+  </div>
+</section>
+
+<!-- ADMIN -->
+<section class="page" id="page-admin">
+  <div class="stack">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h1 data-i18n="adm_title" style="margin:0"></h1><button class="btn btn-sm" id="btnExport" type="button" data-i18n="adm_export"></button></div>
+    <div class="kpis">
+      <div class="card kpi"><b id="kUsers">0</b><span class="muted" data-i18n="k_users"></span></div>
+      <div class="card kpi"><b id="kChecks">0</b><span class="muted" data-i18n="k_checks"></span></div>
+      <div class="card kpi"><b id="kAtt">0</b><span class="muted" data-i18n="k_att"></span></div>
+      <div class="card kpi"><b id="kAvg">0</b><span class="muted" data-i18n="k_avg"></span></div>
+    </div>
+    <div class="grid g2">
+      <div class="card"><h3 data-i18n="adm_dist"></h3><div class="dist" id="adminDist"></div></div>
+      <div class="card"><h3 data-i18n="adm_week"></h3><div id="adminWeek"></div></div>
+    </div>
+    <div class="card"><h3 data-i18n="adm_users"></h3><div class="tbl-wrap"><table><thead><tr><th data-i18n="l_name"></th><th data-i18n="l_email"></th><th data-i18n="adm_joined"></th><th data-i18n="adm_checks"></th></tr></thead><tbody id="adminUsers"></tbody></table></div></div>
+    <div class="card"><h3 data-i18n="adm_recent"></h3><div class="tbl-wrap"><table><thead><tr><th data-i18n="th_date"></th><th data-i18n="l_name"></th><th data-i18n="th_score"></th><th data-i18n="th_level"></th></tr></thead><tbody id="adminChecks"></tbody></table></div></div>
+  </div>
+</section>
+
+<!-- PRIVACY / TERMS / CONTACT -->
+<section class="page" id="page-privacy"><div class="prose">
+  <h1 data-i18n="priv_title"></h1><p data-i18n="priv_p1"></p><h2 data-i18n="priv_h2"></h2><p data-i18n="priv_p2"></p><h2 data-i18n="priv_h3"></h2><p data-i18n="priv_p3"></p>
+</div></section>
+<section class="page" id="page-terms"><div class="prose">
+  <h1 data-i18n="terms_title"></h1><p data-i18n="terms_p1"></p><h2 data-i18n="terms_h2"></h2><p data-i18n="terms_p2"></p><h2 data-i18n="terms_h3"></h2><p data-i18n="terms_p3"></p>
+</div></section>
+<section class="page" id="page-contact"><div class="prose">
+  <h1 data-i18n="contact_title"></h1><p data-i18n="contact_p1"></p>
+  <p><a class="btn" id="contactMail" href="#" data-i18n="contact_btn"></a></p>
+  <div class="help-band"><svg class="i"><use href="#i-heart"/></svg><div><b data-i18n="help_title"></b><br><span data-i18n="help_text"></span></div></div>
+</div></section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><a href="#/about" data-i18n="nav_about"></a><a href="#/privacy" data-i18n="privacy"></a><a href="#/terms" data-i18n="terms"></a><a href="#/contact" data-i18n="contact"></a></p>
+    <p><span data-i18n="foot_help"></span></p>
+    <p>© <span id="year"></span> StudentMind · <span data-i18n="foot_note"></span></p>
+  </div>
+</footer>
+
+<button class="fab" id="chatFab" aria-label="Chat" type="button"><svg class="i"><use href="#i-chat"/></svg></button>
+<div class="chat" id="chatBox" role="dialog" aria-label="Chat">
+  <div class="chat-h"><span data-i18n="chat_title"></span><button id="chatClose" type="button" aria-label="Close">×</button></div>
+  <div class="chat-b" id="chatBody"></div>
+  <form class="chat-f" id="chatForm"><input type="text" id="chatInput" maxlength="500" autocomplete="off" data-i18n-ph="chat_ph"><button class="btn btn-sm" type="submit" data-i18n="chat_send"></button></form>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<div id="reportRoot" style="position:fixed;left:-9999px;top:0;width:760px"></div>
+
+<script src="js/i18n.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
