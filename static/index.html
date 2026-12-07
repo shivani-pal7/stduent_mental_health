@@ -108,7 +108,9 @@
     <form id="authForm" novalidate>
       <div class="field" id="nameField"><label for="a_name" data-i18n="l_name"></label><input type="text" id="a_name" autocomplete="name" maxlength="60"></div>
       <div class="field" id="emailField"><label for="a_email" data-i18n="l_email"></label><input type="email" id="a_email" autocomplete="email" maxlength="160"></div>
+      <div class="field hidden" id="otpField"><label for="a_otp" data-i18n="otp_label"></label><input type="text" id="a_otp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]*" placeholder="------"></div>
       <div class="field" id="passField"><label for="a_pass" id="passLabel" data-i18n="l_pass"></label><input type="password" id="a_pass" autocomplete="current-password" maxlength="100"></div>
+      <div class="row-link hidden" id="resendRow"><a href="#" id="resendLink" data-i18n="resend"></a></div>
       <div class="row-link" id="forgotRow"><a href="#" id="forgotLink" data-i18n="forgot"></a></div>
       <label class="chk" id="agreeRow"><input type="checkbox" id="a_agree"><span><span data-i18n="agree"></span> <a href="#/terms" data-i18n="terms"></a> &amp; <a href="#/privacy" data-i18n="privacy"></a></span></label>
       <div class="err" id="authErr" role="alert"></div>
@@ -138,6 +140,10 @@
   <div class="sec-title" style="margin-top:6px"><h1 data-i18n="check_title"></h1><p data-i18n="check_sub"></p></div>
   <form class="card" id="checkForm" novalidate>
     <div id="formBody"></div>
+    <div class="form-sec"><h3><svg class="i"><use href="#i-chat"/></svg><span data-i18n="s_note"></span></h3>
+      <div class="field"><label for="f_note" data-i18n="f_note"></label>
+        <textarea id="f_note" rows="4" maxlength="600" data-i18n-ph="note_ph"></textarea>
+        <div class="hint" data-i18n="note_hint"></div></div></div>
     <div class="err" id="checkErr" role="alert"></div>
     <div class="actions">
       <button class="btn" id="btnAnalyze" type="submit" data-i18n="btn_analyze"></button>

@@ -25,7 +25,7 @@ const ico = n => `<svg class="i"><use href="#i-${n}"/></svg>`;
 
 let user = null;
 let REF = { mean: {}, n: 5000, r2: 0.88 };
-const cache = { rec: null, history: null, ai: {} };
+const cache = { rec: null, history: null, ai: {}, note: {}, nlp: {} };
 
 function toast(msg, type = 'info') {
   const el = $('#toast'); el.textContent = msg; el.className = 'toast show ' + type;
@@ -74,22 +74,23 @@ function setTheme(th) {
 
 /* ---------- auth ---------- */
 let authMode = 'login';          // login | signup | forgot | reset
-let resetToken = '';
 function setAuthMode(mode, quiet) {
   authMode = mode;
   const su = mode === 'signup', fg = mode === 'forgot', rs = mode === 'reset';
   $('#authTitle').textContent = t(su ? 'signup_title' : fg ? 'forgot_title' : rs ? 'reset_title' : 'login_title');
   $('#authSub').textContent = fg ? t('forgot_sub') : rs ? t('reset_sub') : '';
   $('#nameField').classList.toggle('hidden', !su);
-  $('#emailField').classList.toggle('hidden', rs);
+  $('#a_email').readOnly = rs;
+  $('#otpField').classList.toggle('hidden', !rs);
+  $('#resendRow').classList.toggle('hidden', !rs);
   $('#passField').classList.toggle('hidden', fg);
   $('#passLabel').textContent = t(rs ? 'l_newpass' : 'l_pass');
   $('#a_pass').autocomplete = su || rs ? 'new-password' : 'current-password';
   $('#forgotRow').classList.toggle('hidden', mode !== 'login');
   $('#agreeRow').classList.toggle('hidden', !su);
   $('#authSubmit').textContent = t(su ? 'btn_signup' : fg ? 'send_link' : rs ? 'reset_btn' : 'btn_login');
-  $('#authSwitchText').textContent = rs ? '' : t(su ? 'sw_have' : fg ? 'sw_back' : 'sw_new');
-  $('#authSwitch').textContent = rs ? '' : t(su || fg ? 'btn_login' : 'btn_signup');
+  $('#authSwitchText').textContent = t(su ? 'sw_have' : fg || rs ? 'sw_back' : 'sw_new');
+  $('#authSwitch').textContent = t(su || fg || rs ? 'btn_login' : 'btn_signup');
   if (!quiet) $('#authErr').textContent = '';
 }
 async function handleAuth(e) {
@@ -100,10 +101,10 @@ async function handleAuth(e) {
   try {
     if (authMode === 'forgot') {
       await api('/forgot', { method: 'POST', json: { email } });
-      toast(t('link_sent'), 'ok'); setAuthMode('login');
+      toast(t('link_sent'), 'ok'); setAuthMode('reset'); $('#a_otp').focus(); return;
     } else if (authMode === 'reset') {
-      const r = await api('/reset', { method: 'POST', json: { token: resetToken, password: pass } });
-      user = r.user; resetToken = ''; updateAuthUI(); toast(t('pw_updated'), 'ok'); location.hash = '#/check';
+      const r = await api('/reset', { method: 'POST', json: { email, otp: $('#a_otp').value.trim(), password: pass } });
+      user = r.user; $('#a_otp').value = ''; updateAuthUI(); toast(t('pw_updated'), 'ok'); location.hash = '#/check';
     } else if (authMode === 'signup') {
       if (!$('#a_agree').checked) { err.textContent = t('e_agree'); return; }
       const r = await api('/register', { method: 'POST', json: { name: $('#a_name').value.trim(), email, password: pass } });
@@ -141,10 +142,8 @@ function route() {
   const page = PAGES.includes(p) ? p : 'home';
   routeParams = new URLSearchParams(q || '');
   if (page === 'login') {
-    const rt = routeParams.get('reset');
-    if (rt) { resetToken = rt; setAuthMode('reset'); }
-    else if (user) { location.hash = '#/check'; return; }
-    else if (authMode === 'reset') setAuthMode('login');
+    if (user) { location.hash = '#/check'; return; }
+    if (authMode === 'reset' && currentPage !== 'login') setAuthMode('login');
   }
   if (NEEDS_LOGIN.includes(page) && !user) { session_.set('next', '#/' + h); location.hash = '#/login'; return; }
   if (page === 'admin' && user.role !== 'admin') { location.hash = '#/home'; return; }
@@ -235,6 +234,9 @@ async function handleAnalyze(e) {
   try {
     const r = await api('/predict', { method: 'POST', json: d });
     cache.rec = r.record; cache.history = null;
+    const note = $('#f_note').value.trim();
+    if (note.length >= 5) cache.note[r.record.id] = note;
+    $('#f_note').value = '';
     location.hash = '#/result?id=' + r.record.id;
   } catch (x) {
     if (x.code === 'login_required') { user = null; updateAuthUI(); location.hash = '#/login'; }
@@ -312,12 +314,48 @@ function renderResult(rec) {
     ${wi.combined ? `<div class="combo">${ico('sparkle')}<span>${esc(t('wi_combo', { a: rec.score.toFixed(1), b: wi.combined.score.toFixed(1) }))}</span></div>` : ''}
     <p class="hint">${esc(t('wi_note'))}</p></div>
   <div class="card"><h3>${ico('check')} ${esc(t('tips_title'))}</h3><ul class="tips">${tips.map(x => `<li class="${x.kind}">${ico(x.icon)}<span>${esc(x.text)}</span></li>`).join('')}</ul></div>
+  <div class="card ai-card hidden" id="nlpCard"><span class="ai-tag">${ico('chat')} NLP</span><h3 style="margin-top:10px">${esc(t('nlp_title'))}</h3><div id="nlpBody"></div></div>
   <div class="card ai-card" id="aiCard"><span class="ai-tag">${ico('sparkle')} Gemini AI</span><h3 style="margin-top:10px">${esc(t('ai_title'))}</h3><div id="aiBody"><div class="skel"></div><div class="skel" style="width:80%"></div><div class="skel" style="width:90%"></div></div></div>
   <div class="notice">${esc(t('home_disc'))} ${esc(t('foot_help'))}</div>`;
   requestAnimationFrame(() => requestAnimationFrame(() => { const r = $('#ringVal'); if (r) r.style.strokeDashoffset = r.dataset.off; }));
   $('#btnPdf').onclick = e => downloadPdf(rec, e.currentTarget);
   $('#btnPrint').onclick = () => window.print();
+  loadNlp(rec);
   loadAI(rec);
+}
+const SENT_BADGE = { negative: 'attention', neutral: 'fair', positive: 'good' };
+function showNlp(n, canRetry, rec) {
+  const body = $('#nlpBody'); if (!body) return;
+  if (n.error) { body.innerHTML = `<p class="muted">${esc(n.msg)}</p>` + (canRetry ? `<button class="btn btn-sm btn-ghost" id="nlpRetry" type="button">${esc(t('ai_retry'))}</button>` : ''); }
+  else {
+    const pct = Math.round((Math.max(-1, Math.min(1, n.sentiment)) + 1) / 2 * 100), g = n.llm;
+    body.innerHTML = `
+      ${n.risk ? `<div class="risk">${ico('heart')}<div><b>${esc(t('nlp_risk_t'))}</b><br>${esc(t('nlp_risk'))}</div></div>` : ''}
+      <div class="sent"><span class="badge b-${SENT_BADGE[n.label] || 'fair'}">${esc(t('sent_' + n.label))}</span><div class="sbar"><i style="left:${pct}%"></i></div></div>
+      <div class="sbar-lab"><span>${esc(t('nlp_low'))}</span><span>${esc(t('nlp_high'))}</span></div>
+      <b>${esc(t('nlp_themes'))}</b>
+      <div class="chips">${n.themes && n.themes.length ? n.themes.map(x => `<span class="chip">${esc(t('th_' + x))}</span>`).join('') : `<span class="muted">${esc(t('nlp_none'))}</span>`}</div>
+      <div class="reflect"><span class="ai-tag">${ico('sparkle')} Gemini AI</span>
+      ${g ? `<p>${esc(g.reflection)}</p>${g.emotions && g.emotions.length ? `<b>${esc(t('nlp_emotions'))}</b><div class="chips">${g.emotions.map(x => `<span class="chip">${esc(x)}</span>`).join('')}</div>` : ''}
+        ${g.next_step ? `<div class="goal">🌱 <b>${esc(t('nlp_next'))}:</b> ${esc(g.next_step)}</div>` : ''}`
+        : `<p class="muted">${esc(t('nlp_ai_unavail'))}</p>${canRetry ? `<button class="btn btn-sm btn-ghost" id="nlpRetry" type="button">${esc(t('ai_retry'))}</button>` : ''}`}
+      </div><p class="hint">${esc(t('nlp_priv'))}</p>`;
+  }
+  const rb = $('#nlpRetry'); if (rb) rb.onclick = () => { delete cache.nlp[rec.id + lang]; loadNlp(rec); };
+}
+async function loadNlp(rec) {
+  const card = $('#nlpCard'); if (!card) return;
+  const saved = rec.data && rec.data.nlp, text = cache.note[rec.id], key = rec.id + lang;
+  if (!text && !saved) { card.classList.add('hidden'); return; }
+  card.classList.remove('hidden');
+  if (cache.nlp[key]) { showNlp(cache.nlp[key], !!text, rec); return; }
+  if (!text) { showNlp(saved, false, rec); return; }
+  $('#nlpBody').innerHTML = `<p class="muted">${esc(t('nlp_reading'))}</p><div class="skel"></div><div class="skel" style="width:70%"></div>`;
+  try {
+    const r = (await api('/nlp', { method: 'POST', json: { id: rec.id, text, lang } })).nlp;
+    cache.nlp[key] = r; rec.data.nlp = { sentiment: r.sentiment, label: r.label, themes: r.themes, risk: r.risk, llm: r.llm };
+    showNlp(r, true, rec);
+  } catch (x) { showNlp({ error: true, msg: errText(x) }, true, rec); }
 }
 async function loadAI(rec) {
   const key = rec.id + lang, body = $('#aiBody');
@@ -438,7 +476,12 @@ function bind() {
   $('#forgotLink').addEventListener('click', e => { e.preventDefault(); setAuthMode('forgot'); });
   $('#checkForm').addEventListener('submit', handleAnalyze);
   $('#btnSample').addEventListener('click', () => fillForm(SAMPLE));
-  $('#btnReset').addEventListener('click', () => { buildForm(false); $('#checkErr').textContent = ''; });
+  $('#btnReset').addEventListener('click', () => { buildForm(false); $('#f_note').value = ''; $('#checkErr').textContent = ''; });
+  $('#resendLink').addEventListener('click', async e => {
+    e.preventDefault(); $('#authErr').textContent = '';
+    try { await api('/forgot', { method: 'POST', json: { email: $('#a_email').value.trim() } }); toast(t('link_sent'), 'ok'); }
+    catch (x) { $('#authErr').textContent = errText(x); }
+  });
   $('#histBody').addEventListener('click', onHistoryClick);
   $('#pwForm').addEventListener('submit', changePassword);
   $('#btnDelAccount').addEventListener('click', deleteAccount);

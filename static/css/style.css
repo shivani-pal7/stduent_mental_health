@@ -228,3 +228,16 @@ footer a{margin:0 10px;font-weight:700}
 @media(max-width:360px){.brand .name{display:none}}
 @media print{.nav,.fab,.chat,footer,.actions,.no-print{display:none!important}body{background:#fff}.card{box-shadow:none}}
 @media(max-width:420px){.nav select{max-width:64px;padding:5px 4px}.nav-in{gap:4px}.nav-right{gap:4px}.nav-right .btn-sm{padding:6px 9px}}
+
+/* NLP card + OTP */
+textarea{resize:vertical;min-height:96px;line-height:1.5}
+#a_otp{letter-spacing:.5em;font-size:1.3rem;text-align:center;font-weight:800}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}
+.chip{padding:5px 12px;border-radius:99px;background:var(--bg2);font-size:.85rem;font-weight:700;border:1px solid var(--line,rgba(120,120,160,.25))}
+.sent{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:8px 0 6px}
+.sbar{position:relative;flex:1;min-width:140px;height:10px;border-radius:99px;background:linear-gradient(90deg,#e5484d,#f59e0b,#16a34a)}
+.sbar i{position:absolute;top:50%;width:18px;height:18px;border-radius:50%;background:#fff;border:3px solid var(--pri);transform:translate(-50%,-50%);box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.sbar-lab{display:flex;justify-content:space-between;font-size:.78rem;color:var(--muted,#6b6b85);margin-bottom:12px}
+.risk{display:flex;gap:12px;padding:14px 16px;border-radius:16px;background:rgba(229,72,77,.12);border:1.5px solid rgba(229,72,77,.5);margin-bottom:14px}
+.risk .i{color:var(--bad);flex:none;margin-top:2px}
+.reflect{margin-top:6px;padding-top:12px;border-top:1px dashed rgba(120,120,160,.35)}
